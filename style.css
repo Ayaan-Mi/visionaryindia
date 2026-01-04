@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top, #0f1720, #080b10);
+  color: #e6e6e6;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+}
+
+.nav {
+  height: 100px;
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10, 14, 20, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  margin-left: 100px;
+}
+
+.logo-img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  background-color: white;
+  border-radius: 100%;
+
+}
+
+.nav-text {
+  font-size: 1.3rem;
+  color: #9fb3c8;
+  margin-right: 250px;
+  transition: color 0.1s ease;
+}
+
+.nav-text:hover {
+  color: #eaf6ff;
+}
+
+section:not(.topics) {
+  text-align: center;
+  margin-top: 70px;
+  padding: 0 20px;
+}
+
+section h2 {
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+section p {
+  color: #b5b8bf;
+  max-width: 600px;
+  margin: auto;
+}
+
+.topics {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin: 80px 0 100px;
+}
+
+.card {
+  padding: 50px 50px;
+  background: #111827;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: #eaeaea;
+  transition: all 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  background: #162033;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.post {
+  width: 85%;
+  max-width: 720px;
+  max-height: 82vh;
+  background: #0c1220;
+  border-radius: 20px;
+  padding: 36px;
+  overflow-y: auto;
+  transform: scale(0.92);
+  opacity: 0;
+  transition: all 0.45s ease;
+}
+
+.overlay.active .post {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.post h2 {
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.post h3 {
+  margin-top: 28px;
+  font-weight: 500;
+}
+
+.post p {
+  color: #c9ccd3;
+  margin-top: 10px;
+}
+
+.post ul {
+  margin-top: 10px;
+  margin-left: 20px;
+}
+
+.post li {
+  margin-bottom: 6px;
+}
+
+.end-note {
+  margin-top: 32px;
+  font-style: italic;
+  color: #8b8f99;
+}
+
+.post::-webkit-scrollbar {
+  width: 6px;
+}
+
+.post::-webkit-scrollbar-thumb {
+  background: #2a2f3c;
+  border-radius: 10px;
+}
+
+.like-section {
+  margin-top: 36px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+#likeBtn {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 24px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+#likeBtn:hover {
+  background: #1f2533;
+  transform: scale(1.05);
+}
+
+#likeBtn.liked {
+  color: #ff6b8a;
+}
+
+#likeCount {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.footer {
+  background: linear-gradient(to top, #07090e, #0b0d12);
+  padding: 10px 5px 15px;
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-content {
+  max-width: 500px;
+  margin: auto;
+}
+
+.footer-text {
+  font-size: 0.95rem;
+  color: #cfd3da;
+  margin-bottom: 16px;
+  letter-spacing: 0.3px;
+}
+
+.insta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.04);
+  color: #00ffd5;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.insta-link:hover {
+  background: rgba(0,255,213,0.12);
+  transform: translateY(-2px);
+}
+
+.insta-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.footer-note {
+  margin-top: 18px;
+  font-size: 0.75rem;
+  color: #7f8692;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 768px) {
+
+  section h2 {
+    font-size: 1.4rem;
+  }
+
+  section p {
+    font-size: 0.95rem;
+  }
+
+  .nav-text {
+    display: none;
+  }
+
+  .post {
+    padding: 22px;
+  }
+
+  .post h2 {
+    font-size: 1.3rem;
+  }
+
+  .post h3 {
+    font-size: 1.05rem;
+  }
+
+  .footer-text {
+    font-size: 0.9rem;
+  }
+}
